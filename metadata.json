@@ -1,0 +1,6 @@
+{
+  "name": "CIVICOS",
+  "description": "A unified paper-based municipal operating system connecting citizens, field workers, and city administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

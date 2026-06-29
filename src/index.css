@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Homemade+Apple&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Courier Prime", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "Courier Prime", ui-monospace, SFMono-Regular, monospace;
+  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
+  --font-handwritten: "Homemade Apple", cursive;
+}
+
+/* Custom retro styling for CIVICOS Physical Bureaucracy */
+body {
+  background-color: #E6E2D3; /* The "Desk" surface */
+  font-family: 'Courier Prime', monospace;
+  background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+}
+
+.paper-sheet {
+  background-color: #F5F2E9; /* The "Paper" surface */
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.05), 1px 1px 0px #D1CDC0;
+  position: relative;
+}
+
+.paper-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.handwritten {
+  font-family: 'Homemade Apple', cursive;
+  color: #2D3E50;
+}
+
+.ink-stamp {
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  border: 2px solid currentColor;
+  padding: 4px 12px;
+  display: inline-block;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease-in-out;
+}
+
+.stamp-approved { color: #2E5A27; border-color: #2E5A27; }
+.stamp-pending { color: #8B4513; border-color: #8B4513; }
+.stamp-urgent { color: #B52424; border-color: #B52424; }
+.stamp-resolved { color: #315271; border-color: #315271; }
+.stamp-under-review { color: #B45309; border-color: #B45309; }
+
+.paper-clip {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  width: 40px;
+  height: 60px;
+  border: 3px solid #9CA3AF;
+  border-radius: 20px;
+  transform: rotate(15deg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.paper-stack::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  background: #E8E4D8;
+  border: 1px solid #D1CDC0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hard dropshadow style stacking */
+.desk-button {
+  border: 2px solid #1b1b1c;
+  background-color: #F5F2E9;
+  box-shadow: 4px 4px 0px 0px #1b1b1c;
+  transition: all 0.1s ease;
+}
+
+.desk-button:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0px 0px #1b1b1c;
+}
+
+.desk-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #1b1b1c;
+}
+
+/* Custom typewriter input style */
+.typewriter-input {
+  border-bottom: 2px solid #1b1b1c;
+  background: transparent;
+  font-family: 'Courier Prime', monospace;
+}
+
+.typewriter-input:focus {
+  outline: none;
+  border-bottom-color: #315271;
+}
+
+/* Custom file attachment dashed border */
+.dashed-border {
+  border: 2px dashed #D1CDC0;
+}
+
+.dashed-border:hover {
+  border-color: #315271;
+  background-color: rgba(49, 82, 113, 0.05);
+}
+
+/* Shake animation for invalid credentials */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+  20%, 40%, 60%, 80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}

@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // 1. GLOBAL SAFETY NET & ACCESS DENIAL
+    // ==========================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==========================================
+    // 2. REUSABLE PRIMITIVES AND UTILITIES
+    // ==========================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // ==========================================
+    // 3. SCHEMA VALIDATION BLUEPRINTS
+    // ==========================================
+    function isValidReport(data) {
+      return data.id is string && data.id.size() <= 64
+        && data.type is string && (data.type == 'Electricity' || data.type == 'Sewage' || data.type == 'Infra' || data.type == 'Water' || data.type == 'Other')
+        && data.description is string && data.description.size() <= 10000
+        && data.location is string && data.location.size() <= 500
+        && data.latitude is number
+        && data.longitude is number
+        && data.status is string && (data.status == 'Pending' || data.status == 'Under Review' || data.status == 'Assigned' || data.status == 'Resolved')
+        && data.priority is string && (data.priority == 'High' || data.priority == 'Medium' || data.priority == 'Low')
+        && data.filedBy is string && data.filedBy.size() <= 200;
+    }
+
+    function isValidWorker(data) {
+      return data.id is string && data.id.size() <= 64
+        && data.name is string && data.name.size() <= 200
+        && data.status is string && (data.status == 'Active Duty' || data.status == 'Off Duty')
+        && data.station is string && data.station.size() <= 100;
+    }
+
+    // ==========================================
+    // 4. COLLECTION ACCESS GATES
+    // ==========================================
+
+    // REPORTS COLLECTION
+    match /reports/{reportId} {
+      // Transparency requirement: All citizens and operators can read current dispatches
+      allow read: if true;
+      
+      // Citizen filing & Admin Seeding: Anyone can file a valid report
+      allow create: if isValidId(reportId) 
+        && isValidReport(incoming());
+
+      // Record update gates (Tiers & Actions)
+      allow update: if isValidId(reportId)
+        && isValidReport(incoming())
+        && (
+          // Action Tier A: Administrative Dispatch & Priority Adjustment
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'priority', 'assignedWorkerId', 'lastUpdate'])
+          ||
+          // Action Tier B: Field Worker Progress & Evidence Resolution
+          (
+            incoming().assignedWorkerId == existing().assignedWorkerId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'verificationProof', 'verificationNotes', 'lastUpdate'])
+          )
+        );
+
+      // Audited records can be deleted for administrative database resets
+      allow delete: if true;
+    }
+
+    // WORKERS COLLECTION
+    match /workers/{workerId} {
+      allow read: if true;
+      allow write: if isValidId(workerId) && isValidWorker(incoming());
+    }
+
+    // ACTIVITY LOGS COLLECTION (IMMUTABLE AUDIT TRAIL)
+    match /logs/{logId} {
+      allow read: if true;
+      allow create: if true; // Allowed for audit trail logs
+      allow update: if false; 
+      allow delete: if true; // Allowed for database reset
+    }
+
+    // AI LEARNING CORRECTIONS COLLECTION
+    match /corrections/{correctionId} {
+      allow read: if true;
+      allow create: if isValidId(correctionId);
+      allow update: if false; // Learning examples are immutable once recorded
+      allow delete: if true; // Allowed for system reset
+    }
+  }
+}

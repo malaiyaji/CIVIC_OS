@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Report",
+      "description": "A municipal case report representing an infrastructure issue or citizen complaint.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique alphanumeric case identifier (e.g., CIV-REP-892)"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Electricity", "Sewage", "Infra", "Water", "Other"],
+          "description": "The category of civic issue"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the infrastructure problem"
+        },
+        "location": {
+          "type": "string",
+          "description": "Physical or descriptive location of the incident"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographical latitude of the issue plot"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographical longitude of the issue plot"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Under Review", "Assigned", "Resolved"],
+          "description": "Current resolution status in the municipal pipeline"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"],
+          "description": "Severity assessment level of the complaint"
+        },
+        "images": {
+          "type": "array",
+          "description": "Array of base64 or storage URLs containing evidence photos"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of when the case was originally filed"
+        },
+        "assignedWorkerId": {
+          "type": "string",
+          "description": "ID of the dispatched field inspector (nullable)"
+        },
+        "filedBy": {
+          "type": "string",
+          "description": "Name or signature of the filing citizen"
+        },
+        "lastUpdate": {
+          "type": "string",
+          "description": "Humor-readable relative time indicating the last state mutation"
+        },
+        "surveyorNotes": {
+          "type": "string",
+          "description": "Raw coordinate tracking data and administrative metadata annotations"
+        },
+        "verificationProof": {
+          "type": "string",
+          "description": "Base64 string or description text of structural resolution proof"
+        },
+        "verificationNotes": {
+          "type": "string",
+          "description": "Detailed repair summaries entered during completion filing"
+        }
+      },
+      "required": ["id", "type", "description", "location", "latitude", "longitude", "status", "priority", "createdAt", "filedBy"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "A registered field municipal worker or inspector.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Worker identifier (e.g., CIV-WRK-402)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name or code identification of the officer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active Duty", "Off Duty"],
+          "description": "Current shift status of the worker"
+        },
+        "station": {
+          "type": "string",
+          "description": "Responsible municipal station center"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional profile graphic URL"
+        }
+      },
+      "required": ["id", "name", "status", "station"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "An immutable audit trail log representing state changes and admin actions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique transaction log record identifier"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Filing time display value (e.g., '09:15')"
+        },
+        "operator": {
+          "type": "string",
+          "description": "Name or terminal ID of the acting authority"
+        },
+        "action": {
+          "type": "string",
+          "description": "The standardized stamp action label"
+        },
+        "details": {
+          "type": "string",
+          "description": "Human-readable transaction description details"
+        },
+        "referenceId": {
+          "type": "string",
+          "description": "Reference ID of the target report"
+        }
+      },
+      "required": ["id", "timestamp", "operator", "action", "details", "referenceId"]
+    },
+    "Correction": {
+      "title": "Correction",
+      "description": "A user-approved or corrected Gemini analysis example to train/few-shot the AI in real-time.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique learning example identifier"
+        },
+        "image": {
+          "type": "string",
+          "description": "Base64 string representing the photo evidence"
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "The mime type of the photo (e.g. image/jpeg)"
+        },
+        "originalAnalysis": {
+          "type": "object",
+          "description": "The original analysis response generated by Gemini"
+        },
+        "correctedAnalysis": {
+          "type": "object",
+          "description": "The final user-verified or user-adjusted analysis fields"
+        },
+        "feedbackGiven": {
+          "type": "string",
+          "description": "Whether the user accepted the Gemini analysis ('yes') or corrected it ('no')"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of when the correction was captured"
+        }
+      },
+      "required": ["id", "image", "mimeType", "originalAnalysis", "correctedAnalysis", "feedbackGiven", "timestamp"]
+    }
+  },
+  "firestore": {
+    "reports": {
+      "schema": "Report",
+      "description": "District-wide case complaints filed by citizens and routed to offices."
+    },
+    "workers": {
+      "schema": "Worker",
+      "description": "Authorized municipal operators and inspectors dispatched to fields."
+    },
+    "logs": {
+      "schema": "ActivityLog",
+      "description": "Consolidated administrative transaction log logs."
+    },
+    "corrections": {
+      "schema": "Correction",
+      "description": "Dynamic user feedback and correction examples used for model in-context learning."
+    }
+  }
+}
