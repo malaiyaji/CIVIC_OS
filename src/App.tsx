@@ -7,6 +7,7 @@ import AdminArchives from './components/AdminArchives';
 import Dashboard from './components/Dashboard';
 import LoginGateway from './components/LoginGateway';
 import AITrainingLab from './components/AITrainingLab';
+import WorkflowDemoController from './components/WorkflowDemoController';
 import { Landmark, Terminal, FolderHeart, LayoutDashboard, Search, Bell, User, Settings, Info, RefreshCw, LogOut, Brain } from 'lucide-react';
 import { verifyRepairImage } from './services/geminiService';
 import { 
@@ -597,6 +598,18 @@ export default function App() {
           )}
         </div>
       </main>
+      
+      {/* Interactive Hackathon Guided Controller */}
+      <WorkflowDemoController
+        reports={reports}
+        workers={workers}
+        setTab={setTab}
+        currentUser={currentUser}
+        setCurrentUser={setCurrentUser}
+        onSubmitReport={handleSubmitReport}
+        onAssignWorker={handleAssignWorker}
+        onUpdateReportStatus={handleUpdateReportStatus}
+      />
 
       {/* Atmospheric paper grain texture overlay */}
       <div className="fixed inset-0 pointer-events-none opacity-[0.035] mix-blend-overlay z-[100]">

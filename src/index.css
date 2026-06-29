@@ -16,10 +16,25 @@ body {
   background-image: url("https://www.transparenttextures.com/patterns/felt.png");
 }
 
+/* Paper element lift on hover */
 .paper-sheet {
   background-color: #F5F2E9; /* The "Paper" surface */
   box-shadow: 2px 2px 0px rgba(0,0,0,0.05), 1px 1px 0px #D1CDC0;
   position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.paper-sheet:hover {
+  box-shadow: 4px 6px 12px rgba(27,27,28,0.08), 1px 1px 0px #D1CDC0;
+}
+
+.hover-paper-lift {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-paper-lift:hover {
+  transform: translateY(-4px) rotate(0.5deg) scale(1.015);
+  box-shadow: 8px 12px 24px rgba(27,27,28,0.12), 1px 1px 0px #D1CDC0;
 }
 
 .paper-sheet::before {
@@ -34,6 +49,28 @@ body {
 .handwritten {
   font-family: 'Homemade Apple', cursive;
   color: #2D3E50;
+}
+
+/* Stamp slam keyframes and animations */
+@keyframes stampSlam {
+  0% {
+    transform: scale(2.2) rotate(-25deg);
+    opacity: 0;
+    filter: blur(2px);
+  }
+  45% {
+    transform: scale(0.95) rotate(-14deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.stamp-slam-anim {
+  animation: stampSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.25) forwards;
 }
 
 .ink-stamp {
